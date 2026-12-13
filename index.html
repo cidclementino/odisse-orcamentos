@@ -6,10 +6,13 @@
 <title>Vendas — agora no Universo</title>
 <script>
   // Desde 24/11/2026 o vendas mora no Universo: universo.odisse.com.br/vendas/ (mesma senha da equipe).
+  // Toda página antiga cai aqui (index.html e 404.html são o mesmo arquivo) e vai para o mesmo lugar no Universo.
   (function () {
+    var U = 'https://universo.odisse.com.br';
     var p = location.pathname.split('/').pop() || 'index.html';
-    var destino = p === 'login.html' ? '/' : '/vendas/' + (p === '404.html' ? '' : p);
-    location.replace('https://universo.odisse.com.br' + destino + location.search + location.hash);
+    var fixos = { 'login.html': '/', 'cub.html': '/vendas/honorarios.html#cub', 'historico.html': '/vendas/', 'migrar.html': '/vendas/' };
+    if (fixos[p]) { location.replace(U + fixos[p]); return; }
+    location.replace(U + '/vendas/' + (p === '404.html' || p === 'index.html' ? '' : p) + location.search + location.hash);
   })();
 </script>
 </head>
